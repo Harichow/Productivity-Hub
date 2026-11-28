@@ -1,0 +1,1 @@
+- [StudyFlow product constraints](studyflow-product.md) — real execution events, truthful replay, durable cross-device plans, and preserved input on failure.

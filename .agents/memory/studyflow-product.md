@@ -1,0 +1,16 @@
+---
+name: StudyFlow product constraints
+description: User-required execution transparency and durable study plans.
+---
+
+StudyFlow must show actual backend execution events, real operation counts and measured durations, never a predefined production animation. Playback delays are allowed only during clearly labeled replay of recorded events.
+
+**Why:** The user explicitly requires a genuinely usable product with an honest execution visualization, not a mockup.
+
+**How to apply:** Preserve event ordering, failures, recovery and original measured durations across live views, stored history and replay.
+
+Tasks, original input, schedules, completion state, runs and events must survive refresh and work across devices. Browser storage must not be the primary database, and failures must never discard the user's original notes.
+
+**Why:** The user explicitly requires durable study plans and deterministic recovery when AI is unavailable.
+
+**How to apply:** Persist server-side, retain draft notes on failure, and keep deterministic parsing and prioritization available independently of AI.
