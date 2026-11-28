@@ -1,5 +1,6 @@
 import app from "./app";
 import { logger } from "./lib/logger";
+import { recoverInterruptedRuns } from "./lib/execution";
 
 const rawPort = process.env["PORT"];
 
@@ -22,4 +23,7 @@ app.listen(port, (err) => {
   }
 
   logger.info({ port }, "Server listening");
+  const recover=()=>recoverInterruptedRuns().catch(()=>logger.warn("Could not check interrupted runs; will retry"));
+  void recover();
+  setInterval(recover,60000).unref();
 });
